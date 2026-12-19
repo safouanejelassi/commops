@@ -1,7 +1,7 @@
 [project]
-name = "commerce-ops-agent"
+name = "commops"
 version = "0.1.0"
-description = "Add your description here"
+description = "CommOps is a SaaS platform that uses AI-powered tools to help e-commerce operators streamline, simplify, and automate their everyday tasks."
 readme = "README.md"
 authors = [
     { email = "safouanejelassi@gmail.com" }
@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-commerce-ops-agent = "commerce_ops_agent:main"
+commerce-ops-agent = "commops:main"
 
 [build-system]
 requires = ["uv_build>=0.13.17,<0.14.0"]
@@ -23,5 +23,36 @@ dev = [
     "ruff>=0.17.8",
 ]
 
+
 [tool.mypy]
 strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+
+[tool.ruff]
+
+# Maximum line length
+line-length = 88
+
+# Where Ruff should look for first-party Python code
+src = ["src"]
+
+[tool.ruff.lint]
+# Rules to activate
+select = [
+    "E4",   # pycodestyle: import-related errors
+    "E7",   # pycodestyle: statement errors
+    "E9",   # pycodestyle: runtime-related errors
+    "F",    # Pyflakes: undefined names, unused imports, etc.
+    "I",    # isort: import sorting
+    "UP",   # pyupgrade: modernize Python syntax
+    "B",    # flake8-bugbear: detect likely bugs and bad practices
+]
+
+[tool.ruff.format]
+# Formatting conventions
+quote-style = "double"
+indent-style = "space"
