@@ -1,6 +1,6 @@
 import pytest
 
-from commops.katas.k00_first import mean
+from katas.k00_first import mean
 
 
 def test_mean() -> None:

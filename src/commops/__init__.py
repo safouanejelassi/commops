@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from commerce-ops-agent!")
+    print("Hello from commOps!")
