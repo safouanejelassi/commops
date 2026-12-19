@@ -1,4 +1,4 @@
-def mean(numbers: list[float]) -> float: 
+def mean(numbers: list[float]) -> float:
     if not numbers:
         raise ValueError("The list is empty, cannot compute mean.")
-    return sum(numbers) / len(numbers) 
+    return sum(numbers) / len(numbers)
