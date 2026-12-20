@@ -12,12 +12,30 @@ def test_normalize_tags_removes_duplicates_values() -> None:
         "javascript",
     ]
 
-def test_normalize_tags_removes_empty_strings() -> None:
-    assert normalize_tags(["python", "", "java", "javascript", ""]) == [
+
+def test_normalize_tags_removes_duplicates_after_stripping_whitespace() -> None:
+    assert normalize_tags([" python ", "java", "javascript", "python"]) == [
         "python",
         "java",
         "javascript",
     ]
+
+
+def test_normalize_tags_removes_duplicates_after_lowercasing() -> None:
+    assert normalize_tags(["Python", "java", "javascript", "python"]) == [
+        "python",
+        "java",
+        "javascript",
+    ]
+
+
+def test_normalize_tags_removes_empty_strings() -> None:
+    assert normalize_tags(["python", "", "java", "javascript", "  "]) == [
+        "python",
+        "java",
+        "javascript",
+    ]
+
 
 def test_normalize_tags_removes_whitespace() -> None:
     assert normalize_tags([" python ", " java ", " javascript "]) == [
