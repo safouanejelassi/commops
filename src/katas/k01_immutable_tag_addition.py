@@ -1,4 +1,6 @@
-# we keep the original tags list unchanged and return a new list with the added tag
+"""we keep the original tags list unchanged and return a new list with the added tag"""
+
+
 def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:
     if tags is None:
         tags = []
