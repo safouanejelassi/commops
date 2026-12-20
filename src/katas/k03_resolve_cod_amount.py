@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 
-def resolve_cod_amount(override: float | None, order_total: float | None) -> Decimal:
+def resolve_cod_amount(override: Decimal | None, order_total: Decimal | None) -> Decimal:
     """
     Resolves the COD amount by returning the override amount, otherwise returning the order total.
     override: The override amount to be used if it is greater than or equal to zero and less than or equal to the order total.
