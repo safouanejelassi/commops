@@ -8,28 +8,28 @@ order1 = Order(
     status="confirmed",
     lines=(),
     raw_address="123 Main St",
-    gouvernorate="Tunis",
+    governorate="Tunis",
 )
 order2 = Order(
     id="order2",
     status="pending",
     lines=(),
     raw_address="456 Elm St",
-    gouvernorate="Sfax",
+    governorate="Sfax",
 )
 order3 = Order(
     id="order3",
     status="confirmed",
     lines=(),
     raw_address="789 Oak St",
-    gouvernorate="Tunis",
+    governorate="Tunis",
 )
 order4 = Order(
     id="order4",
     status="shipped",
     lines=(),
     raw_address="101 Pine St",
-    gouvernorate="Sousse",
+    governorate="Sousse",
 )
 
 

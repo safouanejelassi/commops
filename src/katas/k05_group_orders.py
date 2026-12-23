@@ -5,22 +5,21 @@ from katas.k04_confirmed_totals import Order
 
 def count_by_status(orders: list[Order]) -> dict[str, int]:
     """Count the number of orders by status.
-    args:
+    Args:
         orders: List of Order objects.
-    returns:
+    Returns:
         Dictionary with order status as keys and counts as values."""
     return dict(Counter(order.status for order in orders))
 
 
 def group_by_governorate(orders: list[Order]) -> dict[str, list[Order]]:
     """Group orders by governorate.
-    args:
+    Args:
         orders: List of Order objects.
-    returns:
-        Dictionary with governorate as keys and lists of Order objects as values.
-    raises:
-        key error if we try to access a governorate that does not exist in the orders."""
+    Returns:
+        Dictionary with governorate as keys and lists of Order objects as values."""
     grouped_orders: defaultdict[str, list[Order]] = defaultdict(list)
     for order in orders:
-        grouped_orders[order.gouvernorate].append(order)
+        key: str = order.governorate if order.governorate is not None else "inconnu"
+        grouped_orders[key].append(order)
     return dict(grouped_orders)
