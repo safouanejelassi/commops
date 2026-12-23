@@ -16,11 +16,12 @@ def test_confirmed_totals_returns_decimal_totals_for_confirmed_orders_with_no_li
         id="order1",
         status="confirmed",
         lines=(),
-        address="123 Main St",
+        raw_address="123 Main St",
     )
     orders = [order]
     result = confirmed_totals(orders)
     assert result == [(order.id, Decimal("0.00"))]
+    assert type(result[0][1]) is Decimal
 
 
 def test_confirmed_totals_returns_empty_list_when_no_confirmed_orders() -> None:
@@ -28,7 +29,7 @@ def test_confirmed_totals_returns_empty_list_when_no_confirmed_orders() -> None:
         id="order1",
         status="pending",
         lines=(Line(sku="A", unit_price=Decimal("10.00"), quantity=2),),
-        address="123 Main St",
+        raw_address="123 Main St",
     )
     orders = [order]
     result = confirmed_totals(orders)
@@ -40,19 +41,19 @@ def test_confirmed_totals_includes_only_confirmed_orders() -> None:
         id="order1",
         status="confirmed",
         lines=(Line(sku="A", unit_price=Decimal("10.00"), quantity=2),),
-        address="123 Main St",
+        raw_address="123 Main St",
     )
     order2 = Order(
         id="order2",
         status="pending",
         lines=(Line(sku="B", unit_price=Decimal("20.00"), quantity=1),),
-        address="456 Elm St",
+        raw_address="456 Elm St",
     )
     order3 = Order(
         id="order3",
         status="confirmed",
         lines=(Line(sku="C", unit_price=Decimal("15.00"), quantity=3),),
-        address="789 Oak St",
+        raw_address="789 Oak St",
     )
 
     orders = [order1, order2, order3]
