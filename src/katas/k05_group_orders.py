@@ -17,7 +17,8 @@ def group_by_governorate(orders: list[Order]) -> dict[str, list[Order]]:
     Args:
         orders: List of Order objects.
     Returns:
-        Dictionary with governorate as keys and lists of Order objects as values."""
+        Dictionary with governorate as keys and lists of Order objects as values.
+        If an order has no governorate, it will be grouped under the key "inconnu"."""
     grouped_orders: defaultdict[str, list[Order]] = defaultdict(list)
     for order in orders:
         key: str = order.governorate if order.governorate is not None else "inconnu"

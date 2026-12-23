@@ -71,7 +71,7 @@ def test_group_by_governorate_returns_inconnu_for_orders_with_no_governorate() -
     assert result == {"inconnu": [order_no_gov]}
 
 
-def test_group_by_gouvernate_keeps_orders_ordered() -> None:
+def test_group_by_governorate_keeps_orders_ordered() -> None:
     orders = [order1, order2, order3, order4]
     result = group_by_governorate(orders)
     assert result == {
