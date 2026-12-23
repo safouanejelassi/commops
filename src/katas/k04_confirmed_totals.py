@@ -17,6 +17,7 @@ class Order:
         Line, ...
     ]  # I use a tuple to ensure immutability because with lists, you can modify the contents of the list even if the dataclass is frozen using appends for example.
     raw_address: str
+    gouvernorate: str = "inconnu"
 
     @property
     def total(self) -> Decimal:
