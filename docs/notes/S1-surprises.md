@@ -8,3 +8,5 @@ K3: 0 , false , None, empty lists, "", 0.0, Decimal("0") et les conteneurs vides
 
 k4: I choose list[tuple[str, Decimal]] as type of return because it garantee that all orders will be saved even if two has the same ID, unlike a dictionary, which would overwrite the first value. I didnt create a theard class because it will be overengineering for this simple task maybe later would be betted if we convert it to a proper class.
 I use start start=Decimal("0.00") in the sum function because without it an order with 0 Line will returns an int instead of decimal since sum function start by 0 as int
+
+k5: returns a dict will prevent adding unwanted governorate when looking for example for inexisting governorate using name['inexisting']. 

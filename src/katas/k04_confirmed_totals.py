@@ -17,6 +17,7 @@ class Order:
         Line, ...
     ]  # I use a tuple to ensure immutability because with lists, you can modify the contents of the list even if the dataclass is frozen using appends for example.
     raw_address: str
+    governorate: str | None = None
 
     @property
     def total(self) -> Decimal:
@@ -28,9 +29,9 @@ class Order:
 
 def confirmed_totals(orders: list[Order]) -> list[tuple[str, Decimal]]:
     """Return a list of tuples containing the order ID and total for confirmed orders.
-    args:
+    Args:
         orders: List of Order objects.
-    returns:
+    Returns:
         List of tuples containing the order ID and total for confirmed orders."""
 
     totals = [
