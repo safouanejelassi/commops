@@ -2,10 +2,18 @@ from decimal import Decimal
 
 
 def resolve_cod_amount(override: Decimal | None, order_total: Decimal) -> Decimal:
-    """
-    Resolves the COD amount by returning the override amount, otherwise returning the order total.
-    override: The override amount to be used if it is greater than or equal to zero and less than or equal to the order total and is it given.
-    order_total: The total amount of the order.
+    """Return the amount the courier must collect on delivery.
+
+    Args:
+        override: Amount entered manually, or None if nothing was entered.
+            Zero is valid and means the order was already paid.
+        order_total: Total amount of the order.
+
+    Returns:
+        The override if one was entered, otherwise the order total.
+
+    Raises:
+        ValueError: If the override is negative or greater than the order total.
     """
     if override is None:
         return order_total
