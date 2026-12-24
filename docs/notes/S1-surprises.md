@@ -10,3 +10,5 @@ k4: I choose list[tuple[str, Decimal]] as type of return because it garantee tha
 I use start start=Decimal("0.00") in the sum function because without it an order with 0 Line will returns an int instead of decimal since sum function start by 0 as int
 
 k5: returns a dict will prevent adding unwanted governorate when looking for example for inexisting governorate using name['inexisting']. 
+
+k6: all([]) returns true because it iterate iterations and returns false only if one dosnt meet the condition else it returns true even with empty lists, this cause would be a business logic bug because when we have no orders the function still will returns true silently.
