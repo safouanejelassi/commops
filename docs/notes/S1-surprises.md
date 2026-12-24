@@ -11,4 +11,4 @@ I use start start=Decimal("0.00") in the sum function because without it an orde
 
 k5: returns a dict will prevent adding unwanted governorate when looking for example for inexisting governorate using name['inexisting']. 
 
-k6: all([]) returns true because it iterate iterations and returns false only if one dosnt meet the condition else it returns true even with empty lists, this cause would be a business logic bug because when we have no orders the function still will returns true silently.
+k6: all([]) returns true because it iterate iterations and returns false only if one dosnt meet the condition else it returns true even with empty lists, which is true. the caller should check empty lists before call the fonction.
